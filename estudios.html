@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KIMG — Mis Estudios & Código</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="logo4k.jpeg">
+  <style>
+    :root {
+      --bg: #0a090e;
+      --ink: #ffffff;
+      --muted: #b3afc7;
+      --accent: #ff2c2c;
+      --card-bg: rgba(20, 18, 28, 0.72);
+      --border: rgba(255, 255, 255, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg);
+      color: var(--ink);
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Fondo líquido animado */
+    #liquid {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .vignette {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background: radial-gradient(circle at top center, rgba(10, 9, 14, 0.25) 0%, rgba(10, 9, 14, 0.88) 100%);
+    }
+
+    /* Barra superior */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 32px;
+      background: rgba(10, 9, 14, 0.55);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .brand-link {
+      font-family: 'Anton', sans-serif;
+      font-size: 2rem;
+      color: var(--ink);
+      text-decoration: none;
+      letter-spacing: 0.03em;
+      transition: transform 0.2s ease, color 0.2s ease;
+    }
+
+    .brand-link:hover {
+      color: var(--accent);
+      transform: scale(1.03);
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.85rem;
+      padding: 10px 18px;
+      border-radius: 999px;
+      transition: background 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .back-btn:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      transform: translateX(-3px);
+    }
+
+    /* Contenedor principal */
+    .container {
+      position: relative;
+      z-index: 10;
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 48px 24px 90px;
+    }
+
+    /* Hero */
+    .hero {
+      text-align: center;
+      margin-bottom: 52px;
+      animation: fadeDown 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 44, 44, 0.18);
+      border: 1px solid rgba(255, 44, 44, 0.4);
+      color: #ff5c5c;
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      font-family: 'Anton', sans-serif;
+      font-size: clamp(2.6rem, 5.5vw, 4.4rem);
+      letter-spacing: 0.03em;
+      line-height: 1.02;
+      margin-bottom: 14px;
+      text-shadow: 0 8px 30px rgba(0, 0, 0, 0.55);
+    }
+
+    .hero h1 span {
+      color: var(--accent);
+    }
+
+    .hero p {
+      max-width: 640px;
+      margin: 0 auto;
+      color: var(--muted);
+      font-size: 1rem;
+      line-height: 1.6;
+    }
+
+    /* Bento Grid interactivo de formación */
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+      margin-bottom: 42px;
+    }
+
+    .edu-card {
+      position: relative;
+      background: var(--card-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      padding: 28px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      transform-style: preserve-3d;
+      transition: transform 0.2s ease-out, border-color 0.25s ease, box-shadow 0.25s ease;
+      opacity: 0;
+      animation: cardReveal 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .edu-card.is-featured {
+      grid-column: span 2;
+      background: linear-gradient(135deg, rgba(255, 44, 44, 0.14), rgba(20, 18, 28, 0.85));
+      border-color: rgba(255, 44, 44, 0.35);
+    }
+
+    .edu-card.is-future {
+      background: linear-gradient(135deg, rgba(124, 58, 237, 0.18), rgba(20, 18, 28, 0.85));
+      border-color: rgba(124, 58, 237, 0.4);
+    }
+
+    .edu-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(
+        380px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+        rgba(255, 44, 44, 0.18),
+        transparent 70%
+      );
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      pointer-events: none;
+    }
+
+    .edu-card:hover::before {
+      opacity: 1;
+    }
+
+    .edu-card:hover {
+      border-color: rgba(255, 44, 44, 0.7);
+      box-shadow: 0 22px 45px rgba(0, 0, 0, 0.5), 0 0 24px rgba(255, 44, 44, 0.14);
+    }
+
+    .edu-card.is-future::before {
+      background: radial-gradient(
+        380px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+        rgba(124, 58, 237, 0.22),
+        transparent 70%
+      );
+    }
+
+    .edu-card.is-future:hover {
+      border-color: rgba(167, 139, 250, 0.8);
+      box-shadow: 0 22px 45px rgba(0, 0, 0, 0.5), 0 0 24px rgba(124, 58, 237, 0.22);
+    }
+
+    .edu-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .edu-status {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(255, 44, 44, 0.2);
+      color: #ff5c5c;
+      border: 1px solid rgba(255, 44, 44, 0.35);
+    }
+
+    .edu-status.done {
+      background: rgba(34, 197, 94, 0.16);
+      color: #4ade80;
+      border-color: rgba(34, 197, 94, 0.35);
+    }
+
+    .edu-status.future {
+      background: rgba(124, 58, 237, 0.2);
+      color: #c4b5fd;
+      border-color: rgba(124, 58, 237, 0.4);
+    }
+
+    .edu-date {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .edu-card h2 {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 8px;
+      line-height: 1.25;
+    }
+
+    .edu-card p {
+      font-size: 0.94rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .edu-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .edu-chip {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: #fff;
+      background: rgba(255, 255, 255, 0.07);
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    /* Sección de tecnologías y GitHub */
+    .stack-section {
+      background: var(--card-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      padding: 30px 26px;
+      text-align: center;
+      animation: cardReveal 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.35s both;
+    }
+
+    .stack-section h3 {
+      font-family: 'Anton', sans-serif;
+      font-size: 1.8rem;
+      letter-spacing: 0.03em;
+      margin-bottom: 16px;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .tag {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #fff;
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 8px 16px;
+      border-radius: 999px;
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .tag:hover {
+      transform: translateY(-2px);
+      background: rgba(255, 44, 44, 0.2);
+      border-color: rgba(255, 44, 44, 0.5);
+    }
+
+    .github-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      background: #24292F;
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.95rem;
+      padding: 13px 24px;
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .github-btn:hover {
+      transform: translateY(-2px) scale(1.02);
+      background: #2f363d;
+    }
+
+    .github-btn svg {
+      width: 20px;
+      height: 20px;
+      fill: currentColor;
+    }
+
+    .github-handle {
+      font-size: 0.78rem;
+      opacity: 0.85;
+      background: rgba(0, 0, 0, 0.3);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    @keyframes fadeDown {
+      from {
+        opacity: 0;
+        transform: translateY(-18px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes cardReveal {
+      from {
+        opacity: 0;
+        transform: translateY(24px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .topbar {
+        padding: 16px 18px;
+      }
+
+      .container {
+        padding: 32px 16px 70px;
+      }
+
+      .bento-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .edu-card.is-featured {
+        grid-column: span 1;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="liquid"></canvas>
+  <div class="vignette"></div>
+
+  <!-- Barra superior -->
+  <header class="topbar">
+    <a href="index.html" class="brand-link">KIMG</a>
+    <a href="index.html" class="back-btn">
+      <span>&larr;</span>
+      <span>Volver al inicio</span>
+    </a>
+  </header>
+
+  <main class="container">
+    <!-- Hero -->
+    <section class="hero">
+      <span class="hero-badge">Formación & Código</span>
+      <h1>MIS <span>ESTUDIOS</span></h1>
+      <p>Además de crear contenido y competir, me dedico al mundo de la programación, frontend y backend (o eso intento). Aquí tienes mi trayectoria académica y mis próximos objetivos.</p>
+    </section>
+
+    <!-- Bento Grid interactivo de formación -->
+    <section class="bento-grid" aria-label="Trayectoria académica">
+      <!-- Destacada: DAM -->
+      <article class="edu-card is-featured" style="animation-delay: 0.08s;">
+        <div>
+          <div class="edu-top" style="margin-bottom: 12px;">
+            <span class="edu-status">Cursando actualmente</span>
+            <span class="edu-date">2026 – Actualidad</span>
+          </div>
+          <h2>Desarrollo de Aplicaciones Multiplataforma (DAM)</h2>
+          <p>Formación práctica en desarrollo frontend y backend, bases de datos, programación orientada a objetos y creación de aplicaciones reales listas para producción.</p>
+        </div>
+        <div class="edu-meta">
+          <span class="edu-chip">Java & OOP</span>
+          <span class="edu-chip">SQL & Bases de datos</span>
+          <span class="edu-chip">Desarrollo Web</span>
+        </div>
+      </article>
+
+      <!-- Conservatorio / Trompa -->
+      <article class="edu-card" style="animation-delay: 0.16s;">
+        <div>
+          <div class="edu-top" style="margin-bottom: 12px;">
+            <span class="edu-status done">Completado</span>
+            <span class="edu-date">2021/2022 – 2026/2027</span>
+          </div>
+          <h2>Grado Profesional de Música — Trompa</h2>
+          <p>Formación musical profesional centrada en interpretación, técnica instrumental, armonía y trabajo en conjunto, desarrollando disciplina y constancia.</p>
+        </div>
+        <div class="edu-meta">
+          <span class="edu-chip">Especialidad Trompa</span>
+          <span class="edu-chip">Disciplina</span>
+        </div>
+      </article>
+
+      <!-- Bachillerato -->
+      <article class="edu-card" style="animation-delay: 0.24s;">
+        <div>
+          <div class="edu-top" style="margin-bottom: 12px;">
+            <span class="edu-status done">Completado</span>
+            <span class="edu-date">2023/2024 – 2025/2026</span>
+          </div>
+          <h2>Bachillerato de Ciencias</h2>
+          <p>Base sólida en matemáticas, física y pensamiento lógico que despertó mi interés por la tecnología y el desarrollo de software.</p>
+        </div>
+        <div class="edu-meta">
+          <span class="edu-chip">Matemáticas</span>
+          <span class="edu-chip">Física & Lógica</span>
+        </div>
+      </article>
+
+      <!-- Especialización IA y Big Data -->
+      <article class="edu-card is-featured is-future" style="animation-delay: 0.32s;">
+        <div>
+          <div class="edu-top" style="margin-bottom: 12px;">
+            <span class="edu-status future">Próximo objetivo</span>
+            <span class="edu-date">Siguiente paso</span>
+          </div>
+          <h2>Especialización en IA y Big Data</h2>
+          <p>Mi meta académica tras finalizar DAM: profundizar en inteligencia artificial, aprendizaje automático y análisis de datos a gran escala.</p>
+        </div>
+        <div class="edu-meta">
+          <span class="edu-chip">Machine Learning</span>
+          <span class="edu-chip">Python</span>
+          <span class="edu-chip">Big Data</span>
+        </div>
+      </article>
+    </section>
+
+    <!-- Tecnologías y GitHub -->
+    <section class="stack-section">
+      <h3>TECNOLOGÍAS & REPOSITORIOS</h3>
+      <div class="tags">
+        <span class="tag">HTML / CSS / JS</span>
+        <span class="tag">Java</span>
+        <span class="tag">SQL & Bases de Datos</span>
+        <span class="tag">Python</span>
+        <span class="tag">Git & GitHub</span>
+        <span class="tag">Frontend & Backend</span>
+      </div>
+      <a class="github-btn" href="https://github.com/diegogil-afk" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+        <span>Ver mi GitHub</span>
+        <span class="github-handle">@diegogil-afk</span>
+      </a>
+    </section>
+  </main>
+
+  <script>
+    // Efecto 3D Tilt y foco de luz dinámico en las tarjetas de estudios
+    document.querySelectorAll('.edu-card').forEach(card => {
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+
+        card.style.setProperty('--spot-x', `${x}px`);
+        card.style.setProperty('--spot-y', `${y}px`);
+
+        const centerX = rect.width / 2;
+        const centerY = rect.height / 2;
+        const rotateX = ((y - centerY) / centerY) * -4.5;
+        const rotateY = ((x - centerX) / centerX) * 4.5;
+
+        card.style.transform = `perspective(900px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) translateY(-4px)`;
+      });
+
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = 'perspective(900px) rotateX(0deg) rotateY(0deg) translateY(0)';
+      });
+    });
+
+    // Parallax y fondo líquido animado
+    let mx = 0;
+    let my = 0;
+
+    document.addEventListener('mousemove', (e) => {
+      mx = (e.clientX / window.innerWidth - 0.5) * 2;
+      my = (e.clientY / window.innerHeight - 0.5) * 2;
+    });
+
+    const canvas = document.getElementById('liquid');
+    const ctx = canvas.getContext('2d');
+    let time = 0;
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    function renderLiquid() {
+      time += 0.005;
+      const width = canvas.width;
+      const height = canvas.height;
+
+      ctx.fillStyle = '#0a090e';
+      ctx.fillRect(0, 0, width, height);
+
+      const layers = [
+        { color1: 'rgba(255, 44, 44, 0.42)', color2: 'rgba(20, 10, 15, 0.9)', speed: 0.8, freq: 0.002, amp: 210, offset: 0 },
+        { color1: 'rgba(255, 255, 255, 0.1)', color2: 'rgba(255, 44, 44, 0.22)', speed: 1.1, freq: 0.003, amp: 135, offset: Math.PI / 3 },
+        { color1: 'rgba(20, 18, 28, 0.85)', color2: 'rgba(180, 20, 20, 0.32)', speed: 0.6, freq: 0.0015, amp: 175, offset: Math.PI / 2 },
+        { color1: 'rgba(255, 44, 44, 0.3)', color2: 'rgba(255, 255, 255, 0.07)', speed: 1.4, freq: 0.0025, amp: 105, offset: Math.PI }
+      ];
+
+      layers.forEach((layer) => {
+        ctx.beginPath();
+        ctx.moveTo(0, height);
+
+        for (let x = 0; x <= width; x += 15) {
+          const wave1 = Math.sin(x * layer.freq + time * layer.speed + layer.offset + mx * 0.3) * layer.amp;
+          const wave2 = Math.cos((x + time * 40) * 0.004 - layer.offset + my * 0.2) * (layer.amp * 0.4);
+          const y = height * 0.55 + wave1 + wave2 + (my * 30);
+          ctx.lineTo(x, y);
+        }
+
+        ctx.lineTo(width, height);
+        ctx.closePath();
+
+        const grad = ctx.createLinearGradient(0, 0, width, height);
+        grad.addColorStop(0, layer.color1);
+        grad.addColorStop(0.5, 'rgba(10, 8, 14, 0.55)');
+        grad.addColorStop(1, layer.color2);
+
+        ctx.fillStyle = grad;
+        ctx.fill();
+      });
+
+      ctx.globalCompositeOperation = 'screen';
+      for (let i = 0; i < 3; i++) {
+        const cx = width * (0.3 + 0.4 * Math.sin(time * 0.6 + i)) + mx * 40;
+        const cy = height * (0.4 + 0.3 * Math.cos(time * 0.4 + i)) + my * 30;
+        const radius = Math.max(width, height) * (0.25 + 0.1 * Math.sin(time + i));
+
+        const radGrad = ctx.createRadialGradient(cx, cy, 10, cx, cy, radius);
+        radGrad.addColorStop(0, i === 0 ? 'rgba(255, 44, 44, 0.16)' : i === 1 ? 'rgba(255, 255, 255, 0.06)' : 'rgba(124, 58, 237, 0.1)');
+        radGrad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+
+        ctx.fillStyle = radGrad;
+        ctx.fillRect(0, 0, width, height);
+      }
+      ctx.globalCompositeOperation = 'source-over';
+
+      requestAnimationFrame(renderLiquid);
+    }
+
+    renderLiquid();
+  </script>
+</body>
+</html>

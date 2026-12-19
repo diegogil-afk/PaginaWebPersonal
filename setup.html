@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KIMG — Mi Setup & PC</title>
+  <link rel="stylesheet" type="text/css" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="logo4k.jpeg">
+ 
+</head>
+<body>
+
+  <canvas id="liquid"></canvas>
+  <div class="vignette"></div>
+
+  <!-- Barra superior -->
+  <header class="topbar">
+    <a href="index.html" class="brand-link">KIMG</a>
+    <a href="index.html" class="back-btn">
+      <span>&larr;</span>
+      <span>Volver al inicio</span>
+    </a>
+  </header>
+
+  <main class="container">
+    <!-- Hero -->
+    <section class="hero">
+      <span class="hero-badge">Hardware & Periféricos</span>
+      <h1>MI <span>SETUP</span> & PC</h1>
+      <p>El equipo que utilizo tanto para competir, hacer directos, programar, editar videos y entrenar modelos de IA y Big Data.</p>
+    </section>
+
+    <!-- Filtros -->
+    <nav class="filters" aria-label="Filtrar componentes">
+      <button class="filter-btn is-active" data-filter="all">Todo el Setup</button>
+      <button class="filter-btn" data-filter="pc">Componentes PC</button>
+      <button class="filter-btn" data-filter="perifericos">Periféricos</button>
+      <button class="filter-btn" data-filter="stream">Audio & Stream</button>
+    </nav>
+
+    <!-- Grid de componentes (Edita cada modelo con tus piezas exactas) -->
+    <section class="specs-grid" id="specs-grid">
+
+      <!-- 1. PROCESADOR -->
+      <article class="spec-card" data-category="pc" style="animation-delay: 0.05s;">
+        <div class="spec-top">
+          <div class="spec-icon">
+            <svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg>
+          </div>
+          <span class="spec-category">Procesador (CPU)</span>
+        </div>
+        <div class="spec-body">
+          <h2>i7 12700k</h2>
+          <p>Potencia multinúcleo para compilar proyectos en DAM, virtualización y mantener FPS estables en competitivo.</p>
+        </div>
+        <div class="spec-footer">
+          <span class="spec-tag">PC Principal</span>
+        </div>
+      </article>
+
+      <!-- 2. TARJETA GRÁFICA -->
+      <article class="spec-card" data-category="pc" style="animation-delay: 0.1s;">
+        <div class="spec-top">
+          <div class="spec-icon">
+            <svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="8" cy="12" r="3"/><circle cx="16" cy="12" r="3"/><path d="M6 18v2M18 18v2"/></svg>
+          </div>
+          <span class="spec-category">Tarjeta Gráfica (GPU)</span>
+        </div>
+        <div class="spec-body">
+          <h2>GTX 1660 6vram</h2>
+          <p>Esta obsoleta por desgracia, en un futuro la mejorare porque el rendimiento actual es pesimo.</p>
+        </div>
+        <div class="spec-footer">
+          <span class="spec-tag">PC Principal</span>
+        </div>
+      </article>
+
+      <!-- 3. MEMORIA RAM -->
+      <article class="spec-card" data-category="pc" style="animation-delay: 0.15s;">
+        <div class="spec-top">
+          <div class="spec-icon">
+            <svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="10" rx="2"/><path d="M6 11v2M10 11v2M14 11v2M18 11v2M5 17v2M9 17v2M15 17v2M19 17v2"/></svg>
+          </div>
+          <span class="spec-category">Memoria RAM</span>
+        </div>
+        <div class="spec-body">
+          <h2>2x16 gb de RAM CORSAIR VENGEANCE RGB PRO 3200MHz</h2>
+          <p>Multitarea sin límites: IDE abierto, contenedores Docker, OBS Studio y juego en segundo plano.</p>
+        </div>
+        <div class="spec-footer">
+          <span class="spec-tag">PC Principal</span>
+        </div>
+      </article>
+
+      <!-- 4. ALMACENAMIENTO Y PLACA -->
+      <article class="spec-card" data-category="pc" style="animation-delay: 0.2s;">
+        <div class="spec-top">
+          <div class="spec-icon">
+            <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10M7 12h6M7 16h4"/></svg>
+          </div>
+          <span class="spec-category">Placa Base & SSD</span>
+        </div>
+        <div class="spec-body">
+          <h2>Gigabyte B660M DS3H DDR3 + NVMe M.2 512GB</h2>
+          <p>Velocidades de lectura ultrarrápidas para cargas instantáneas y manejo de grandes volúmenes de datos.</p>
+        </div>
+        <div class="spec-footer">
+          <span class="spec-tag">PC Principal</span>
+        </div>
+      </article>
+
+      <!-- 5. MONITOR -->
+      <article class="spec-card" data-category="perifericos" style="animation-delay: 0.25s;">
+        <div class="spec-top">
+          <div class="spec-icon">
+            <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+          </div>
+          <span class="spec-category">Monitor Principal</span>
+        </div>
+        <div class="spec-body">
+          <h2>MSI MAG 274QF x24 27" (240Hz fastIPS 0.5ms)</h2>
+          <p>Tiempo de respuesta mínimo para reacciones rápidas en Valorant y Fortnite, más monitor secundario para chat y código.</p>
+        </div>
+        <div class="spec-footer">
+          <span class="spec-tag">Periféricos</span>
+        </div>
+      </article>
+
+      <!-- 6. RATÓN -->
+      <article class="spec-card" data-category="perifericos" style="animation-delay: 0.3s;">
+        <div class="spec-top">
+          <div class="spec-icon">
+            <svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="6"/><path d="M12 6v4"/></svg>
+          </div>
+          <span class="spec-category">Ratón Gaming</span>
+        </div>
+        <div class="spec-body">
+          <h2> Ajjaz AJ159 APEX</h2>
+          <p>Ultraligero e inalámbrico con sensor de máxima precisión(8k polling rate) para aim tracking consistente.</p>
+        </div>
+        <div class="spec-footer">
+          <span class="spec-tag">Periféricos</span>
+        </div>
+      </article>
+
+      <!-- 7. TECLADO -->
+      <article class="spec-card" data-category="perifericos" style="animation-delay: 0.35s;">
+        <div class="spec-top">
+          <div class="spec-icon">
+            <svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M8 14h8"/></svg>
+          </div>
+          <span class="spec-category">Teclado</span>
+        </div>
+        <div class="spec-body">
+          <h2>YUNZII RT75 Rapid Trigger</h2>
+          <p>Switches rápidos para movement en competitivo y comodidad al escribir miles de líneas de código.</p>
+        </div>
+        <div class="spec-footer">
+          <span class="spec-tag">Periféricos</span>
+        </div>
+      </article>
+
+      <!-- 8. AUDIO Y MICRÓFONO -->
+      <article class="spec-card" data-category="stream" style="animation-delay: 0.4s;">
+        <div class="spec-top">
+          <div class="spec-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v3"/></svg>
+          </div>
+          <span class="spec-category">Micrófono & Cascos</span>
+        </div>
+        <div class="spec-body">
+          <h2>Corsair Void Elite</h2>
+          <p>Claridad vocal de estudio para directos en Twitch y sonido posicional 7.1 preciso para escuchar pasos en las partidas.</p>
+        </div>
+        <div class="spec-footer">
+          <span class="spec-tag">Audio & Stream</span>
+        </div>
+      </article>
+
+    </section>
+  </main>
+
+  <script>
+    // 1. FILTRADO POR CATEGORÍAS
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const specCards = document.querySelectorAll('.spec-card');
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const filter = btn.getAttribute('data-filter');
+
+        filterBtns.forEach(b => b.classList.remove('is-active'));
+        btn.classList.add('is-active');
+
+        let visibleIndex = 0;
+        specCards.forEach(card => {
+          const category = card.getAttribute('data-category');
+          if (filter === 'all' || category === filter) {
+            card.classList.remove('is-hidden');
+            // Reiniciar animación de entrada escalonada
+            card.style.animation = 'none';
+            card.offsetHeight; // Forzar reflow
+            card.style.animation = `cardReveal 0.45s cubic-bezier(0.22, 1, 0.36, 1) ${visibleIndex * 0.05}s forwards`;
+            visibleIndex++;
+          } else {
+            card.classList.add('is-hidden');
+          }
+        });
+      });
+    });
+
+    // 2. EFECTO 3D TILT Y LUZ DINÁMICA EN CADA TARJETA
+    specCards.forEach(card => {
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+
+        // Posición del foco de luz rojo
+        card.style.setProperty('--spot-x', `${x}px`);
+        card.style.setProperty('--spot-y', `${y}px`);
+
+        // Inclinación 3D sutil
+        const centerX = rect.width / 2;
+        const centerY = rect.height / 2;
+        const rotateX = ((y - centerY) / centerY) * -6;
+        const rotateY = ((x - centerX) / centerX) * 6;
+
+        card.style.transform = `perspective(900px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) translateY(-4px)`;
+      });
+
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = 'perspective(900px) rotateX(0deg) rotateY(0deg) translateY(0)';
+      });
+    });
+
+    // 3. PARALLAX Y FONDO LÍQUIDO ANIMADO
+    let mx = 0;
+    let my = 0;
+
+    document.addEventListener('mousemove', (e) => {
+      mx = (e.clientX / window.innerWidth - 0.5) * 2;
+      my = (e.clientY / window.innerHeight - 0.5) * 2;
+    });
+
+    const canvas = document.getElementById('liquid');
+    const ctx = canvas.getContext('2d');
+    let time = 0;
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    function renderLiquid() {
+      time += 0.005;
+      const width = canvas.width;
+      const height = canvas.height;
+
+      ctx.fillStyle = '#0a090e';
+      ctx.fillRect(0, 0, width, height);
+
+      const layers = [
+        { color1: 'rgba(255, 44, 44, 0.42)', color2: 'rgba(20, 10, 15, 0.9)', speed: 0.8, freq: 0.002, amp: 210, offset: 0 },
+        { color1: 'rgba(255, 255, 255, 0.1)', color2: 'rgba(255, 44, 44, 0.22)', speed: 1.1, freq: 0.003, amp: 135, offset: Math.PI / 3 },
+        { color1: 'rgba(20, 18, 28, 0.85)', color2: 'rgba(180, 20, 20, 0.32)', speed: 0.6, freq: 0.0015, amp: 175, offset: Math.PI / 2 },
+        { color1: 'rgba(255, 44, 44, 0.3)', color2: 'rgba(255, 255, 255, 0.07)', speed: 1.4, freq: 0.0025, amp: 105, offset: Math.PI }
+      ];
+
+      layers.forEach((layer) => {
+        ctx.beginPath();
+        ctx.moveTo(0, height);
+
+        for (let x = 0; x <= width; x += 15) {
+          const wave1 = Math.sin(x * layer.freq + time * layer.speed + layer.offset + mx * 0.3) * layer.amp;
+          const wave2 = Math.cos((x + time * 40) * 0.004 - layer.offset + my * 0.2) * (layer.amp * 0.4);
+          const y = height * 0.55 + wave1 + wave2 + (my * 30);
+          ctx.lineTo(x, y);
+        }
+
+        ctx.lineTo(width, height);
+        ctx.closePath();
+
+        const grad = ctx.createLinearGradient(0, 0, width, height);
+        grad.addColorStop(0, layer.color1);
+        grad.addColorStop(0.5, 'rgba(10, 8, 14, 0.55)');
+        grad.addColorStop(1, layer.color2);
+
+        ctx.fillStyle = grad;
+        ctx.fill();
+      });
+
+      ctx.globalCompositeOperation = 'screen';
+      for (let i = 0; i < 3; i++) {
+        const cx = width * (0.3 + 0.4 * Math.sin(time * 0.6 + i)) + mx * 40;
+        const cy = height * (0.4 + 0.3 * Math.cos(time * 0.4 + i)) + my * 30;
+        const radius = Math.max(width, height) * (0.25 + 0.1 * Math.sin(time + i));
+
+        const radGrad = ctx.createRadialGradient(cx, cy, 10, cx, cy, radius);
+        radGrad.addColorStop(0, i === 0 ? 'rgba(255, 44, 44, 0.16)' : i === 1 ? 'rgba(255, 255, 255, 0.06)' : 'rgba(124, 58, 237, 0.1)');
+        radGrad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+
+        ctx.fillStyle = radGrad;
+        ctx.fillRect(0, 0, width, height);
+      }
+      ctx.globalCompositeOperation = 'source-over';
+
+      requestAnimationFrame(renderLiquid);
+    }
+
+    renderLiquid();
+  </script>
+</body>
+</html>
