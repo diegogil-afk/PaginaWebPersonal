@@ -124,30 +124,28 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      background: #ff2c2c;
-      color: #fff;
+      background: #53fc18;
+      color: #0b0e0f;
       font-size: 0.75rem;
       font-weight: 800;
       padding: 10px 16px;
       border-radius: 999px;
       text-decoration: none;
       letter-spacing: 0.06em;
-      box-shadow: 0 6px 20px rgba(255, 44, 44, 0.4);
+      box-shadow: 0 6px 20px rgba(83, 252, 24, 0.35);
       transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
 
     .live:hover {
       transform: translateY(-2px);
-      box-shadow: 0 8px 24px rgba(255, 44, 44, 0.55);
+      box-shadow: 0 8px 24px rgba(83, 252, 24, 0.55);
     }
 
-    .live::before {
-      content: "";
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #fff;
-      animation: pulse 1.2s infinite;
+    .live svg {
+      width: 14px;
+      height: 14px;
+      fill: currentColor;
+      flex-shrink: 0;
     }
 
     @keyframes pulse {
@@ -700,7 +698,12 @@
 
   <!-- Directo / Canal -->
   <div class="topright">
-    <a id="live" class="live" href="https://www.youtube.com/@kimgdiego" target="_blank" rel="noopener noreferrer">YOUTUBE</a>
+    <a id="live" class="live" href="https://kick.com/kimgdiego" target="_blank" rel="noopener noreferrer">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M1.333 0h8v5.333H12V2.667h2.667V0h8v8H20v2.667h-2.667v2.666H20V16h2.667v8h-8v-2.667H12v-2.666H9.333V24h-8V0Z"></path>
+      </svg>
+      <span>KICK</span>
+    </a>
     <a id="twitch" class="twitch" href="https://www.twitch.tv/kimgdiegoo" target="_blank" rel="noopener noreferrer">
       <svg viewBox="0 0 24 24" aria-hidden="true">
         <path d="M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714Z"></path>
